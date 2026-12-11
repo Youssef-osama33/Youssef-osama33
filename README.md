@@ -2,7 +2,7 @@
 
 <p>
 <a href="https://www.linkedin.com/in/youssef-osama-dev">
-<img src="https://img.shields.io/badge/LinkedIn-youssef--osama--dev-1f1f1f?style=for-the-badge&logo=linkedin&logoColor=00AEFF&labelColor=1f1f1f&color=1f1f1f">
+<img src="https://img.shields.io/badge/LinkedIn-youssef--osama--ismail-1f1f1f?style=for-the-badge&logo=linkedin&logoColor=00AEFF&labelColor=1f1f1f&color=1f1f1f">
 </a>
 <a href="mailto:yossef2319128@gmail.com">
 <img src="https://img.shields.io/badge/Email-yossef2319128-1f1f1f?style=for-the-badge&logo=gmail&logoColor=00AEFF&labelColor=1f1f1f&color=1f1f1f">
