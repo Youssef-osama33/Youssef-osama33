@@ -99,7 +99,7 @@ div.ellipsis {
 
 <div>
 <span class="progress">
-<span style="background-color: #3572A5;width: 28.770%;margin-right: 0.587%;" class="progress-item"></span><span style="background-color: #f1e05a;width: 22.600%;margin-right: 0.461%;" class="progress-item"></span><span style="background-color: #3178c6;width: 22.362%;margin-right: 0.456%;" class="progress-item"></span><span style="background-color: #e34c26;width: 13.844%;margin-right: 0.283%;" class="progress-item"></span><span style="background-color: #663399;width: 10.638%;margin-right: 0.000%;" class="progress-item"></span>
+<span style="background-color: #3572A5;width: 28.280%;margin-right: 0.577%;" class="progress-item"></span><span style="background-color: #3178c6;width: 23.270%;margin-right: 0.475%;" class="progress-item"></span><span style="background-color: #f1e05a;width: 22.214%;margin-right: 0.453%;" class="progress-item"></span><span style="background-color: #e34c26;width: 13.608%;margin-right: 0.278%;" class="progress-item"></span><span style="background-color: #663399;width: 10.845%;margin-right: 0.000%;" class="progress-item"></span>
 </span>
 </div>
 
@@ -111,25 +111,25 @@ div.ellipsis {
 viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
 fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
 <span class="lang">Python</span>
-<span class="percent">29.36%</span>
+<span class="percent">28.86%</span>
 </li>
 
 
 <li style="animation-delay: 150ms;">
-<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#f1e05a;"
-viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
-fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-<span class="lang">JavaScript</span>
-<span class="percent">23.06%</span>
-</li>
-
-
-<li style="animation-delay: 300ms;">
 <svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#3178c6;"
 viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
 fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
 <span class="lang">TypeScript</span>
-<span class="percent">22.82%</span>
+<span class="percent">23.75%</span>
+</li>
+
+
+<li style="animation-delay: 300ms;">
+<svg xmlns="http://www.w3.org/2000/svg" class="octicon" style="fill:#f1e05a;"
+viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
+fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+<span class="lang">JavaScript</span>
+<span class="percent">22.67%</span>
 </li>
 
 
@@ -138,7 +138,7 @@ fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
 viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
 fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
 <span class="lang">HTML</span>
-<span class="percent">14.13%</span>
+<span class="percent">13.89%</span>
 </li>
 
 
@@ -147,7 +147,7 @@ fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
 viewBox="0 0 16 16" version="1.1" width="16" height="16"><path
 fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path></svg>
 <span class="lang">CSS</span>
-<span class="percent">10.64%</span>
+<span class="percent">10.85%</span>
 </li>
 
 
