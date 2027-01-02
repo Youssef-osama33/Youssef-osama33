@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { createElement as h, useEffect, useRef, useState } from 'react'
 import { profile } from '../data/profile.js'
 import { withBase } from '../lib/router.js'
 import {
@@ -36,7 +36,7 @@ export function Header({ lang, setLang, dark, setDark, route, navigate, onOpenSe
 
         <div className="header-actions">
           <button type="button" className="icon-circle" onClick={onOpenSearch} aria-label={t.nav.search}>
-            <IconSearch height="{17}" width="{17}"/>
+            {h(IconSearch, { width: 17, height: 17 })}
           </button>
           <button
             type="button"
@@ -44,7 +44,7 @@ export function Header({ lang, setLang, dark, setDark, route, navigate, onOpenSe
             onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
             aria-label="Toggle language"
           >
-            <IconGlobe height="{15}" width="{15}"/>
+            {h(IconGlobe, { width: 15, height: 15 })}
             <span>{t.langToggle}</span>
           </button>
           <button
@@ -53,7 +53,9 @@ export function Header({ lang, setLang, dark, setDark, route, navigate, onOpenSe
             onClick={() => setDark(!dark)}
             aria-label={dark ? t.themeDark : t.themeLight}
           >
-            {dark ? <IconSun height="{18}" width="{18}"/> : <IconMoon height="{18}" width="{18}"/>}
+            {dark
+              ? h(IconSun, { width: 18, height: 18 })
+              : h(IconMoon, { width: 18, height: 18 })}
           </button>
         </div>
       </div>
@@ -67,23 +69,23 @@ export function BottomNav({ route, navigate, onOpenSearch, onOpenMore, t }) {
   return (
     <nav className="bottom-nav" aria-label="Mobile navigation">
       <button type="button" className={`bnav-item ${isHome ? 'active' : ''}`} onClick={() => navigate('/')}>
-        <IconHome height="{20}" width="{20}"/>
+        {h(IconHome, { width: 20, height: 20 })}
         <span>{t.nav.home}</span>
       </button>
       <button type="button" className="bnav-item" onClick={() => navigate('/', 'projects')}>
-        <IconCompass height="{20}" width="{20}"/>
+        {h(IconCompass, { width: 20, height: 20 })}
         <span>{t.nav.projects}</span>
       </button>
       <button type="button" className={`bnav-item ${isBlog ? 'active' : ''}`} onClick={() => navigate('/blog')}>
-        <IconBook height="{20}" width="{20}"/>
+        {h(IconBook, { width: 20, height: 20 })}
         <span>{t.nav.blog}</span>
       </button>
       <button type="button" className="bnav-item" onClick={onOpenSearch}>
-        <IconSearch height="{20}" width="{20}"/>
+        {h(IconSearch, { width: 20, height: 20 })}
         <span>{t.nav.search}</span>
       </button>
       <button type="button" className="bnav-item" onClick={onOpenMore}>
-        <IconGrid height="{20}" width="{20}"/>
+        {h(IconGrid, { width: 20, height: 20 })}
         <span>{t.nav.more}</span>
       </button>
     </nav>
@@ -102,31 +104,31 @@ export function MoreSheet({ open, onClose, navigate, onInstall, t }) {
         <div className="modal-head">
           <strong>{t.nav.more}</strong>
           <button type="button" className="icon-circle" onClick={onClose} aria-label={t.search.close}>
-            <IconClose height="{18}" width="{18}"/>
+            {h(IconClose, { width: 18, height: 18 })}
           </button>
         </div>
         <div className="sheet-links">
           <button type="button" className="sheet-link" onClick={() => go('/', 'research')}>
-            <IconCompass height="{17}" width="{17}"/> {t.nav.research}
+            {h(IconCompass, { width: 17, height: 17 })} {t.nav.research}
           </button>
           <button type="button" className="sheet-link" onClick={() => go('/', 'track')}>
-            <IconBook height="{17}" width="{17}"/> {t.nav.track}
+            {h(IconBook, { width: 17, height: 17 })} {t.nav.track}
           </button>
           <button type="button" className="sheet-link" onClick={() => go('/', 'contact')}>
-            <IconMail height="{17}" width="{17}"/> {t.nav.contact}
+            {h(IconMail, { width: 17, height: 17 })} {t.nav.contact}
           </button>
           <a className="sheet-link" href={withBase('/rss.xml')} target="_blank" rel="noopener noreferrer">
-            <IconRss height="{17}" width="{17}"/> RSS
+            {h(IconRss, { width: 17, height: 17 })} RSS
           </a>
           <a className="sheet-link" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
-            <IconGithub height="{17}" width="{17}"/> GitHub
+            {h(IconGithub, { width: 17, height: 17 })} GitHub
           </a>
           <a className="sheet-link" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">
-            <IconLinkedin height="{17}" width="{17}"/> LinkedIn
+            {h(IconLinkedin, { width: 17, height: 17 })} LinkedIn
           </a>
         </div>
         <button type="button" className="pill-outline" onClick={onInstall}>
-          <IconDownload height="{16}" width="{16}"/> {t.footer.installBtn}
+          {h(IconDownload, { width: 16, height: 16 })} {t.footer.installBtn}
         </button>
       </div>
     </div>
@@ -173,7 +175,7 @@ export function SearchModal({ open, initialQuery, onClose, projects, posts, lang
         <div className="modal-head">
           <strong>{t.search.modalTitle}</strong>
           <button type="button" className="icon-circle" onClick={onClose} aria-label={t.search.close}>
-            <IconClose height="{18}" width="{18}"/>
+            {h(IconClose, { width: 18, height: 18 })}
           </button>
         </div>
 
@@ -185,7 +187,7 @@ export function SearchModal({ open, initialQuery, onClose, projects, posts, lang
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.search.placeholder}
           />
-          <span className="search-pill-btn"><IconSearch height="{18}" width="{18}"/></span>
+          <span className="search-pill-btn">{h(IconSearch, { width: 18, height: 18 })}</span>
         </div>
 
         <div className="search-results">
@@ -250,10 +252,10 @@ export function SearchModal({ open, initialQuery, onClose, projects, posts, lang
 
 export function Footer({ lang, navigate, onOpenSearch, onInstall, installNote, t }) {
   const socials = [
-    { key: 'github', url: profile.socials.github, icon: <IconGithub height="{18}" width="{18}"/>, label: 'GitHub' },
-    { key: 'linkedin', url: profile.socials.linkedin, icon: <IconLinkedin height="{18}" width="{18}"/>, label: 'LinkedIn' },
-    { key: 'email', url: profile.socials.email, icon: <IconMail height="{18}" width="{18}"/>, label: 'Email' },
-    { key: 'rss', url: withBase('/rss.xml'), icon: <IconRss height="{18}" width="{18}"/>, label: 'RSS' },
+    { key: 'github', url: profile.socials.github, icon: h(IconGithub, { width: 18, height: 18 }), label: 'GitHub' },
+    { key: 'linkedin', url: profile.socials.linkedin, icon: h(IconLinkedin, { width: 18, height: 18 }), label: 'LinkedIn' },
+    { key: 'email', url: profile.socials.email, icon: h(IconMail, { width: 18, height: 18 }), label: 'Email' },
+    { key: 'rss', url: withBase('/rss.xml'), icon: h(IconRss, { width: 18, height: 18 }), label: 'RSS' },
   ].filter((s) => s.url && s.url !== '#')
 
   return (
@@ -281,11 +283,11 @@ export function Footer({ lang, navigate, onOpenSearch, onInstall, installNote, t
 
         <div className="footer-actions">
           <a className="pill-accent" href={withBase('/rss.xml')} target="_blank" rel="noopener noreferrer">
-            <IconBell height="{16}" width="{16}"/>
+            {h(IconBell, { width: 16, height: 16 })}
             <span>{t.footer.rssBtn}</span>
           </a>
           <button type="button" className="pill-outline" onClick={onInstall}>
-            <IconDownload height="{16}" width="{16}"/>
+            {h(IconDownload, { width: 16, height: 16 })}
             <span>{t.footer.installBtn}</span>
           </button>
         </div>
@@ -295,31 +297,31 @@ export function Footer({ lang, navigate, onOpenSearch, onInstall, installNote, t
           <div className="footer-col">
             <h3>{t.footer.colContent}</h3>
             <ul>
-              <li><button type="button" onClick={() => navigate('/blog')}><IconBook height="{15}" width="{15}"/> {t.nav.blog}</button></li>
-              <li><button type="button" onClick={() => navigate('/', 'research')}><IconCompass height="{15}" width="{15}"/> {t.nav.research}</button></li>
-              <li><a href={withBase('/rss.xml')} target="_blank" rel="noopener noreferrer"><IconRss height="{15}" width="{15}"/> RSS</a></li>
+              <li><button type="button" onClick={() => navigate('/blog')}>{h(IconBook, { width: 15, height: 15 })} {t.nav.blog}</button></li>
+              <li><button type="button" onClick={() => navigate('/', 'research')}>{h(IconCompass, { width: 15, height: 15 })} {t.nav.research}</button></li>
+              <li><a href={withBase('/rss.xml')} target="_blank" rel="noopener noreferrer">{h(IconRss, { width: 15, height: 15 })} RSS</a></li>
             </ul>
           </div>
           <div className="footer-col">
             <h3>{t.footer.colAbout}</h3>
             <ul>
-              <li><button type="button" onClick={() => navigate('/')}><IconUser height="{15}" width="{15}"/> {t.footer.aboutMe}</button></li>
-              <li><button type="button" onClick={() => navigate('/', 'track')}><IconCompass height="{15}" width="{15}"/> {t.nav.track}</button></li>
+              <li><button type="button" onClick={() => navigate('/')}>{h(IconUser, { width: 15, height: 15 })} {t.footer.aboutMe}</button></li>
+              <li><button type="button" onClick={() => navigate('/', 'track')}>{h(IconCompass, { width: 15, height: 15 })} {t.nav.track}</button></li>
             </ul>
           </div>
           <div className="footer-col">
             <h3>{t.footer.colProjects}</h3>
             <ul>
-              <li><a href="[https://github.com/Youssef-osama33/Quran](https://github.com/Youssef-osama33/Quran)" target="_blank" rel="noopener noreferrer"><IconArrow height="{14}" width="{14}"/> Quran (qiraat-data)</a></li>
-              <li><a href="[https://github.com/Youssef-osama33/palestine-ui](https://github.com/Youssef-osama33/palestine-ui)" target="_blank" rel="noopener noreferrer"><IconArrow height="{14}" width="{14}"/> Palestine UI</a></li>
-              <li><a href="[https://github.com/Youssef-osama33/invoice-audit-engine](https://github.com/Youssef-osama33/invoice-audit-engine)" target="_blank" rel="noopener noreferrer"><IconArrow height="{14}" width="{14}"/> Invoice Audit Engine</a></li>
+              <li><a href="https://github.com/Youssef-osama33/Quran" target="_blank" rel="noopener noreferrer">{h(IconArrow, { width: 14, height: 14 })} Quran (qiraat-data)</a></li>
+              <li><a href="https://github.com/Youssef-osama33/palestine-ui" target="_blank" rel="noopener noreferrer">{h(IconArrow, { width: 14, height: 14 })} Palestine UI</a></li>
+              <li><a href="https://github.com/Youssef-osama33/invoice-audit-engine" target="_blank" rel="noopener noreferrer">{h(IconArrow, { width: 14, height: 14 })} Invoice Audit Engine</a></li>
             </ul>
           </div>
           <div className="footer-col">
             <h3>{t.footer.colContact}</h3>
             <ul>
-              <li><button type="button" onClick={onOpenSearch}><IconSearch height="{15}" width="{15}"/> {t.footer.searchLink}</button></li>
-              <li><a href={profile.socials.email}><IconMail height="{15}" width="{15}"/> {t.footer.contactLink}</a></li>
+              <li><button type="button" onClick={onOpenSearch}>{h(IconSearch, { width: 15, height: 15 })} {t.footer.searchLink}</button></li>
+              <li><a href={profile.socials.email}>{h(IconMail, { width: 15, height: 15 })} {t.footer.contactLink}</a></li>
             </ul>
           </div>
         </div>
