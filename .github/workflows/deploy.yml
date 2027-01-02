@@ -1,6 +1,10 @@
 name: Deploy website
 
 on:
+  workflow_run:
+    workflows: ["Update GitHub Stats"]
+    types: [completed]
+    
   push:
     branches: [main]
   workflow_dispatch:
