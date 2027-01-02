@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { createElement as h, useState } from 'react'
 
 function safeUrl(url) {
   if (!url) return null
@@ -120,7 +120,13 @@ export function MarkdownBody({ content, copyLabel, copiedLabel }) {
       }
       if (i < lines.length) i++
       blocks.push(
-        <CodeBlock code="{buf.join('\n')}" copiedLabel="{copiedLabel}" copyLabel="{copyLabel}" key="{key++}" lang="{lang}"/>
+        h(CodeBlock, {
+          key: key++,
+          lang,
+          code: buf.join('\n'),
+          copyLabel,
+          copiedLabel,
+        })
       )
       continue
     }
@@ -128,8 +134,9 @@ export function MarkdownBody({ content, copyLabel, copiedLabel }) {
     const heading = trimmed.match(/^(#{1,4})\s+(.*)$/)
     if (heading) {
       const lvl = heading[1].length
-      const Tag = `h${Math.min(4, Math.max(2, lvl))}`
-      blocks.push(<Tag key="{key++}">{renderInline(heading[2], `h-${key}`)}</Tag>)
+      const tagName = `h${Math.min(4, Math.max(2, lvl))}`
+      const headingKey = key++
+      blocks.push(h(tagName, { key: headingKey }, renderInline(heading[2], `h-${headingKey}`)))
       i++
       continue
     }
