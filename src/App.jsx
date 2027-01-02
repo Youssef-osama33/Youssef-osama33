@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { createElement as h, useEffect, useMemo, useState } from 'react'
 import { BottomNav, Footer, Header, MoreSheet, SearchModal } from './components/Chrome.jsx'
 import {
   IconArrow, IconChevronLeft, IconChevronRight, IconExternal,
@@ -41,6 +41,7 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
 
   const activeProj = filteredProjects[slide] || filteredProjects[0]
   const totalSlides = filteredProjects.length
+  const progressPct = totalSlides ? ((slide + 1) / totalSlides) * 100 : 0
   const pad2 = (n) => String(n).padStart(2, '0')
   const activeTrack = trackTabs.find((x) => x.key === trackKey) || trackTabs[0]
 
@@ -134,7 +135,7 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
                   {activeProj.url !== '#' ? (
                     <a className="pill-white" href={activeProj.url} target="_blank" rel="noopener noreferrer">
                       <span>{t.projects.openCode}</span>
-                      <IconExternal height="{15}" width="{15}"/>
+                      {h(IconExternal, { width: 15, height: 15 })}
                     </a>
                   ) : (
                     <span className="pill-outline" style={{ opacity: 0.65, cursor: 'default' }}>
@@ -147,14 +148,18 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
               <div className="carousel-controls">
                 <div className="carousel-arrows">
                   <button type="button" className="icon-circle" onClick={goPrev} aria-label={t.projects.prev}>
-                    {lang === 'ar' ? <IconChevronRight height="{18}" width="{18}"/> : <IconChevronLeft height="{18}" width="{18}"/>}
+                    {lang === 'ar'
+                      ? h(IconChevronRight, { width: 18, height: 18 })
+                      : h(IconChevronLeft, { width: 18, height: 18 })}
                   </button>
                   <button type="button" className="icon-circle" onClick={goNext} aria-label={t.projects.next}>
-                    {lang === 'ar' ? <IconChevronLeft height="{18}" width="{18}"/> : <IconChevronRight height="{18}" width="{18}"/>}
+                    {lang === 'ar'
+                      ? h(IconChevronLeft, { width: 18, height: 18 })
+                      : h(IconChevronRight, { width: 18, height: 18 })}
                   </button>
                 </div>
                 <div className="carousel-progress" aria-hidden="true">
-                  <span style={{ width: `${((slide + 1) / totalSlides) * 100}%` }} />
+                  <span style={{ width: `${progressPct}%` }} />
                 </div>
                 <span className="mono carousel-count">{pad2(slide + 1)} / {pad2(totalSlides)}</span>
               </div>
@@ -170,7 +175,7 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
                     <p className="card-desc">{p.desc[lang]}</p>
                     <span className={`card-link-hint ${isLive ? '' : 'muted'}`}>
                       {isLive ? (
-                        <><span>{t.projects.openCode}</span><IconExternal height="{13}" width="{13}"/></>
+                        <><span>{t.projects.openCode}</span>{h(IconExternal, { width: 13, height: 13 })}</>
                       ) : (
                         t.projects.comingSoon
                       )}
@@ -231,7 +236,7 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
         <div className="container">
           <div className="search-box-panel" style={{ marginBottom: 44 }}>
             <div className="search-box-head">
-              <IconSearch height="{18}" width="{18}"/>
+              {h(IconSearch, { width: 18, height: 18 })}
               <span>{t.search.boxTitle}</span>
             </div>
             <form className="search-pill-form" onSubmit={handleSearchSubmit}>
@@ -242,12 +247,12 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
                 placeholder={t.search.placeholder}
               />
               <button type="submit" className="search-pill-btn" aria-label={t.nav.search}>
-                <IconSearch height="{18}" width="{18}"/>
+                {h(IconSearch, { width: 18, height: 18 })}
               </button>
             </form>
             <button type="button" className="pill-white" onClick={() => navigate('/blog')}>
               <span>{t.search.browseAllBlog}</span>
-              <IconArrow height="{16}" width="{16}"/>
+              {h(IconArrow, { width: 16, height: 16 })}
             </button>
           </div>
 
@@ -275,7 +280,9 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
                   <p className="card-desc">{post.excerpt}</p>
                   <span className="card-link-hint">
                     <span>{post.externalUrl ? t.blog.external : t.blog.readArticle}</span>
-                    {post.externalUrl ? <IconExternal height="{13}" width="{13}"/> : <IconArrow height="{14}" width="{14}"/>}
+                    {post.externalUrl
+                      ? h(IconExternal, { width: 13, height: 13 })
+                      : h(IconArrow, { width: 14, height: 14 })}
                   </span>
                 </>
               )
@@ -317,7 +324,7 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
                   <p className="card-desc">{r.desc[lang]}</p>
                   <span className={`card-link-hint ${isLive ? '' : 'muted'}`}>
                     {isLive ? (
-                      <><span>{t.research.openLink}</span><IconExternal height="{13}" width="{13}"/></>
+                      <><span>{t.research.openLink}</span>{h(IconExternal, { width: 13, height: 13 })}</>
                     ) : (
                       t.research.inProgress
                     )}
@@ -400,15 +407,15 @@ function HomePage({ lang, navigate, onQuickSearch, t }) {
             <h2 className="section-title">{t.contact.title}</h2>
             <div className="hero-ctas" style={{ marginTop: 22 }}>
               <a className="pill-accent" href={profile.socials.email}>
-                <IconMail height="{16}" width="{16}"/>
+                {h(IconMail, { width: 16, height: 16 })}
                 <span>{t.contact.email}</span>
               </a>
               <a className="pill-outline" href={profile.socials.github} target="_blank" rel="noopener noreferrer">
-                <IconGithub height="{16}" width="{16}"/>
+                {h(IconGithub, { width: 16, height: 16 })}
                 <span>GitHub</span>
               </a>
               <a className="pill-outline" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">
-                <IconLinkedin height="{16}" width="{16}"/>
+                {h(IconLinkedin, { width: 16, height: 16 })}
                 <span>LinkedIn</span>
               </a>
             </div>
@@ -469,7 +476,9 @@ function BlogListPage({ lang, navigate, t }) {
                   <p className="card-desc">{post.excerpt}</p>
                   <span className="card-link-hint">
                     <span>{post.externalUrl ? t.blog.external : t.blog.readArticle}</span>
-                    {post.externalUrl ? <IconExternal height="{13}" width="{13}"/> : <IconArrow height="{14}" width="{14}"/>}
+                    {post.externalUrl
+                      ? h(IconExternal, { width: 13, height: 13 })
+                      : h(IconArrow, { width: 14, height: 14 })}
                   </span>
                 </>
               )
@@ -500,7 +509,7 @@ function BlogPostPage({ slug, lang, navigate, t }) {
   const post = getPostBySlug(slug)
   const [copied, setCopied] = useState(false)
 
-  if (!post) return <NotFoundPage navigate="{navigate}" t="{t}"/>
+  if (!post) return h(NotFoundPage, { navigate, t })
 
   const share = async () => {
     try {
@@ -518,7 +527,7 @@ function BlogPostPage({ slug, lang, navigate, t }) {
             {t.blog.backToBlog}
           </button>
           <button type="button" className="pill-outline" onClick={share}>
-            <IconShare height="{15}" width="{15}"/>
+            {h(IconShare, { width: 15, height: 15 })}
             <span>{copied ? t.blog.copied : t.blog.copyLink}</span>
           </button>
         </div>
@@ -534,7 +543,11 @@ function BlogPostPage({ slug, lang, navigate, t }) {
           {post.excerpt && <p style={{ color: 'var(--sub)', fontSize: 16 }}>{post.excerpt}</p>}
         </header>
 
-        <MarkdownBody content="{post.body}" copiedLabel="{t.blog.codeCopied}" copyLabel="{t.blog.copyCode}"/>
+        {h(MarkdownBody, {
+          content: post.body,
+          copyLabel: t.blog.copyCode,
+          copiedLabel: t.blog.codeCopied,
+        })}
       </article>
     </main>
   )
@@ -613,48 +626,66 @@ export default function App() {
 
   let view
   if (route === '/') {
-    view = <HomePage lang="{lang}" navigate="{navigate}" onQuickSearch="{openSearch}" t="{t}"/>
+    view = h(HomePage, { lang, navigate, onQuickSearch: openSearch, t })
   } else if (route === '/blog') {
-    view = <BlogListPage lang="{lang}" navigate="{navigate}" t="{t}"/>
+    view = h(BlogListPage, { lang, navigate, t })
   } else if (route.startsWith('/blog/')) {
     const slug = decodeURIComponent(route.slice('/blog/'.length))
-    view = <BlogPostPage lang="{lang}" navigate="{navigate}" slug="{slug}" t="{t}"/>
+    view = h(BlogPostPage, { slug, lang, navigate, t })
   } else {
-    view = <NotFoundPage navigate="{navigate}" t="{t}"/>
+    view = h(NotFoundPage, { navigate, t })
   }
 
   return (
     <>
-      <Header dark="{dark}" lang="{lang}" navigate="{navigate}" onOpenSearch="{()" route="{route}" setDark="{setDark}" setLang="{setLang}"> openSearch('')}
-        t={t}
-      />
+      {h(Header, {
+        route,
+        navigate,
+        dark,
+        setDark,
+        lang,
+        setLang,
+        onOpenSearch: () => openSearch(''),
+        t,
+      })}
 
       {view}
 
-      <Footer lang="{lang}" navigate="{navigate}" onOpenSearch="{()"> openSearch('')}
-        onInstall={handleInstall}
-        installNote={installNote}
-        t={t}
-      />
+      {h(Footer, {
+        lang,
+        navigate,
+        onOpenSearch: () => openSearch(''),
+        onInstall: handleInstall,
+        installNote,
+        t,
+      })}
 
-      <BottomNav navigate="{navigate}" onOpenSearch="{()" route="{route}"> openSearch('')}
-        onOpenMore={() => setMoreOpen(true)}
-        t={t}
-      />
+      {h(BottomNav, {
+        route,
+        navigate,
+        onOpenSearch: () => openSearch(''),
+        onOpenMore: () => setMoreOpen(true),
+        t,
+      })}
 
-      <SearchModal initialQuery="{searchSeed}" onClose="{()" open="{searchOpen}"> setSearchOpen(false)}
-        projects={projects}
-        posts={posts}
-        lang={lang}
-        navigate={navigate}
-        t={t}
-      />
+      {h(SearchModal, {
+        open: searchOpen,
+        initialQuery: searchSeed,
+        onClose: () => setSearchOpen(false),
+        projects,
+        posts,
+        lang,
+        navigate,
+        t,
+      })}
 
-      <MoreSheet onClose="{()" open="{moreOpen}"> setMoreOpen(false)}
-        navigate={navigate}
-        onInstall={handleInstall}
-        t={t}
-      />
+      {h(MoreSheet, {
+        open: moreOpen,
+        onClose: () => setMoreOpen(false),
+        navigate,
+        onInstall: handleInstall,
+        t,
+      })}
     </>
   )
 }
