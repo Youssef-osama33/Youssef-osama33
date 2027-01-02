@@ -1,0 +1,18 @@
+{
+  "name": "يوسف أسامة | Youssef Osama",
+  "short_name": "Youssef",
+  "description": "Personal site, projects, research & technical blog by Youssef Osama.",
+  "start_url": "/Youssef-osama33/",
+  "scope": "/Youssef-osama33/",
+  "display": "standalone",
+  "background_color": "#08141A",
+  "theme_color": "#08141A",
+  "icons": [
+    {
+      "src": "/Youssef-osama33/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
